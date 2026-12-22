@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/Aryan-Shastri/crate/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Aryan-Shastri/crate/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/Aryan-Shastri/crate/actions/workflows/security.yml"><img alt="Security" src="https://github.com/Aryan-Shastri/crate/actions/workflows/security.yml/badge.svg" /></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-ededed?style=flat-square&labelColor=19191b" /></a>
   <img alt="Python 3.12+" src="https://img.shields.io/badge/python-3.12%2B-ededed?style=flat-square&labelColor=19191b" />
   <img alt="React 19" src="https://img.shields.io/badge/react-19-ededed?style=flat-square&labelColor=19191b" />
@@ -205,7 +206,7 @@ No. Public Spotify tracks, albums, and playlists work with zero configuration. O
 
 ## Contributing & Security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [Threat Model](docs/threat-model.md).
 
 ## Legal Notice
 
