@@ -25,13 +25,13 @@ Crate is a free, open-source, self-hosted **Spotify downloader**, **Spotify play
 
 ## Preview
 
-![Crate — self-hosted Spotify playlist downloader and YouTube MP3/MP4 web interface](docs/screenshots/crate-release.png)
+![Crate — self-hosted Spotify playlist downloader and YouTube MP3/MP4 web interface](docs/screenshots/crate-release.png?v=2)
 
 <details>
 <summary><strong>View landing screen</strong></summary>
 <br />
 
-![Crate landing page](docs/screenshots/crate-home.png)
+![Crate landing page](docs/screenshots/crate-home.png?v=2)
 
 </details>
 
