@@ -26,12 +26,13 @@ export function Header({
           className="flex items-center gap-2.5 text-[16px] font-semibold tracking-[-0.02em] text-[#ededed] transition-opacity duration-150 hover:opacity-85 cursor-pointer"
           aria-label="Crate home"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-5 w-5 items-center justify-center rounded-[5px] border border-[rgba(237,237,237,0.18)] bg-[#19191b]"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#ededed]" />
-          </span>
+          <img
+            src="/logo.svg"
+            alt=""
+            width={24}
+            height={24}
+            className="h-6 w-6 rounded-[6px]"
+          />
           <span>Crate</span>
         </button>
 
