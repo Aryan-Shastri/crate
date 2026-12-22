@@ -39,7 +39,7 @@ export function UrlComposer({
 
         <p className="enter-deck delay-1 mx-auto mt-4 max-w-[480px] text-[15px] leading-[1.55] text-[#a1a1a6]">
           Stream tracks and playlists from Spotify and YouTube Music directly to your device.
-          Zero Server storage. No account.
+          Zero server storage. No account.
         </p>
 
         {/* Export Clips inspired single-bar URL composer */}

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="Crate — Zero-storage Spotify, YouTube Music &amp; YouTube downloader" width="100%" />
+  <img src="docs/banner.svg?v=2" alt="Crate — Zero-storage Spotify, YouTube Music &amp; YouTube downloader" width="100%" />
 </p>
 
 <p align="center">
