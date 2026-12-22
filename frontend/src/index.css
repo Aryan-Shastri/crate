@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #0f0f10;
+  --bg-page: #141415;
+  --bg-card: #19191b;
+  --bg-raised: #232325;
+  --border-hairline: rgba(237, 237, 237, 0.08);
+  --border-strong: rgba(237, 237, 237, 0.14);
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+  --accent: #4cc38a;
+  --accent-soft: rgba(76, 195, 138, 0.12);
+  --danger: #e5484d;
+  --danger-soft: rgba(229, 72, 77, 0.12);
+  --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  * {
+    border-color: var(--border-hairline);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ultra-subtle anodized studio grain — zero hue wash */
+.studio-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Export Clips inspired subtle corner dot matrix in monochrome */
+.corner-dots {
+  background-image: radial-gradient(rgba(237, 237, 237, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse 60% 55% at 85% 10%, black 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 55% at 85% 10%, black 0%, transparent 75%);
+}
+
+/* Single calm staggered entrance */
+@keyframes deckEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-deck {
+  opacity: 0;
+  animation: deckEnter 380ms var(--ease-out) forwards;
+}
+
+.delay-1 {
+  animation-delay: 50ms;
+}
+.delay-2 {
+  animation-delay: 100ms;
+}
+.delay-3 {
+  animation-delay: 150ms;
+}
+.delay-4 {
+  animation-delay: 200ms;
+}
+
+/* Active-only hairline waveform equalizer (never shown on idle rows) */
+@keyframes eqPulse {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  width: 2px;
+  height: 12px;
+  background-color: var(--accent);
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: eqPulse 900ms var(--ease-out) infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 160ms;
+}
+.eq-bar:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-deck {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .eq-bar {
+    animation: none;
+    transform: scaleY(0.75);
+  }
+}
+
+/* Subtle custom focus ring matching graphite ramp */
+:focus-visible {
+  outline: 2px solid rgba(237, 237, 237, 0.55);
+  outline-offset: 2px;
+}
+
+/* Refined top inset highlight for raised dark surfaces (Muto-inspired tactility) */
+.surface-highlight {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
