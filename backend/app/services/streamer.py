@@ -26,7 +26,7 @@ def format_stream_error(raw: str) -> str:
     text = (raw or "").strip()
     lower = text.lower()
     if "sign in to confirm" in lower or "not a bot" in lower:
-        return "YouTube requested bot verification. Configure YTDLP_COOKIES_FILE in .env on your VPS."
+        return "YouTube requested bot verification. Configure YTDLP_COOKIES_FILE in .env."
     if "age" in lower and ("restrict" in lower or "confirm your age" in lower):
         return "This track is age-restricted on YouTube and cannot be streamed without cookies."
     if "not available in your country" in lower or "geo" in lower:

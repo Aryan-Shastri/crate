@@ -144,7 +144,7 @@ class YouTubeMusicProvider(MediaProvider):
             if "Sign in to confirm" in msg or "bot" in msg.lower():
                 raise HTTPException(
                     status_code=502,
-                    detail="YouTube requested bot verification. On a VPS, configure YTDLP_COOKIES_FILE in .env.",
+                    detail="YouTube requested bot verification. Configure YTDLP_COOKIES_FILE in .env.",
                 ) from exc
             raise HTTPException(
                 status_code=502,

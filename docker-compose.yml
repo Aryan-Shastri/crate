@@ -7,7 +7,7 @@ services:
       - "8000:8000"
     env_file:
       - .env
-    # Optional: mount a cookies.txt file if your VPS IP hits YouTube bot checks.
+    # Optional: mount a cookies.txt file if your server IP hits YouTube bot checks.
     # volumes:
     #   - ./cookies.txt:/app/cookies.txt:ro
     mem_limit: 512m

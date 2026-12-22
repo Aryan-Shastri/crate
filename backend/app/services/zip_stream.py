@@ -23,7 +23,7 @@ async def stream_playlist_zip(
     audio_format: AudioFormat,
     bitrate: BitrateOption,
 ) -> AsyncIterator[bytes]:
-    """Stream multiple tracks as an uncompressed ZIP64 archive with zero VPS disk writes.
+    """Stream multiple tracks as an uncompressed ZIP64 archive with zero server disk writes.
 
     Pre-resolves track N+1 in the background while track N streams to cut wait times.
     """

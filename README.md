@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.svg?v=4" alt="Crate — Zero-storage Spotify, YouTube Music &amp; YouTube downloader" width="100%" />
+  <img src="docs/banner.svg?v=5" alt="Crate — Zero-storage Spotify, YouTube Music &amp; YouTube downloader" width="100%" />
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ Crate is a free, open-source, self-hosted **Spotify downloader**, **Spotify play
       Direct-to-folder saving (<code>showDirectoryPicker</code>) and zero-RAM Streaming ZIP64 (<code>showSaveFilePicker</code>).
     </td>
     <td width="33%" valign="top">
-      <strong>Oracle VPS ready</strong><br />
+      <strong>Self-host ready</strong><br />
       Single stateless container, SSRF URL allowlist, bounded concurrency, proxy-aware rate limiting, and disconnect cleanup.
     </td>
   </tr>
@@ -106,7 +106,7 @@ Open **`http://localhost:5173`** *(or build with `npm run build` and serve every
 
 ## Deploy
 
-Works as a single stateless container on **Oracle Cloud Free Tier** (ARM64 Ampere A1 & AMD Micro) — no persistent audio volume required.
+Works as a single stateless Docker container on any Linux server or home lab — no persistent audio volume required.
 
 ```bash
 git clone https://github.com/Aryan-Shastri/crate.git crate
@@ -128,7 +128,7 @@ crate.yourdomain.com {
 <summary><strong>YouTube bot checks &amp; keeping yt-dlp updated</strong></summary>
 <br />
 
-If your VPS datacenter IP is challenged by YouTube:
+If your server IP is challenged by YouTube:
 1. Export a Netscape-format `cookies.txt` file to `~/crate/cookies.txt`.
 2. Uncomment the `volumes` mount in [`docker-compose.yml`](docker-compose.yml).
 3. Set `YTDLP_COOKIES_FILE=/app/cookies.txt` in `.env` and restart with `docker compose up -d`.
@@ -149,7 +149,7 @@ docker compose build --no-cache && docker compose up -d
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `MAX_CONCURRENT_STREAMS` | `2` | Maximum simultaneous active streams (protects low-RAM VPS instances). |
+| `MAX_CONCURRENT_STREAMS` | `2` | Maximum simultaneous active streams (keeps memory usage bounded). |
 | `MAX_PLAYLIST_TRACKS` | `100` | Maximum tracks returned/streamed per playlist request. |
 | `RATE_LIMIT_PER_MINUTE` | `20` | Per-IP sliding-window request cap. |
 | `TRUST_PROXY_HEADERS` | `false` | Set `true` behind Caddy/Nginx so rate limits key off `X-Forwarded-For`. |
@@ -192,7 +192,7 @@ Paste any public <code>open.spotify.com/playlist/...</code> or <code>/track/...<
 </details>
 
 <details>
-<summary><strong>Can I download YouTube videos in 1080p MP4 without filling up my VPS disk?</strong></summary>
+<summary><strong>Can I download YouTube videos in 1080p MP4 without filling up server disk?</strong></summary>
 <br />
 Yes. Select <strong>MP4 → 1080p</strong> for any YouTube link or search result. On Linux/Docker, Crate muxes video and audio through two OS named pipes (FIFOs) directly into the HTTP stream so nothing is stored on disk.
 </details>
