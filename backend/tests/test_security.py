@@ -56,3 +56,29 @@ def test_sanitize_filename_removes_illegal_chars() -> None:
     assert sanitize_filename('Artist: "Song"/Part*1?') == "Artist Song Part 1"
     assert sanitize_filename("   ...  ") == "track"
     assert build_track_filename("Daft Punk", "One More Time", "mp3", index=1) == "01 - Daft Punk - One More Time.mp3"
+
+
+@pytest.mark.asyncio
+async def test_resolve_audio_url_blocks_ssrf() -> None:
+    from app.models import TrackMeta
+    from app.services.matcher import resolve_audio_url
+
+    bad_track = TrackMeta(
+        id="x",
+        index=1,
+        title="Bad",
+        artist="Bad",
+        source="youtube",
+        source_url="http://169.254.169.254/latest/meta-data/",
+        needs_search_match=False,
+    )
+    with pytest.raises(HTTPException):
+        await resolve_audio_url(bad_track)
+
+
+def test_ytdlp_cmd_uses_end_of_options_separator() -> None:
+    from app.services.streamer import _ytdlp_cmd
+
+    cmd = _ytdlp_cmd("https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+    assert cmd[-2] == "--"
+    assert cmd[-1] == "https://www.youtube.com/watch?v=dQw4w9WgXcQ"

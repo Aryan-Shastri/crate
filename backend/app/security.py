@@ -105,12 +105,22 @@ def build_track_filename(artist: str, title: str, ext: str, index: int | None = 
 
 
 class RateLimiter:
-    """Simple sliding-window in-memory rate limiter keyed by client IP."""
+    """Simple sliding-window in-memory rate limiter keyed by client IP with stale-key pruning."""
+
+    _MAX_BUCKETS = 10_000
 
     def __init__(self, limit_per_minute: int, trust_proxy_headers: bool = False) -> None:
         self.limit = limit_per_minute
         self.trust_proxy_headers = trust_proxy_headers
         self._hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def _prune(self, window_start: float) -> None:
+        stale = [k for k, dq in self._hits.items() if not dq or dq[-1] < window_start]
+        for k in stale:
+            del self._hits[k]
+        # Hard cap against spoofed/distributed memory exhaustion.
+        if len(self._hits) > self._MAX_BUCKETS:
+            self._hits.clear()
 
     def check(self, request: Request) -> None:
         if self.limit <= 0:
@@ -119,6 +129,8 @@ class RateLimiter:
         key = forwarded.split(",")[0].strip() if forwarded else (request.client.host if request.client else "unknown")
         now = time.monotonic()
         window_start = now - 60.0
+        if len(self._hits) > 512:
+            self._prune(window_start)
         bucket = self._hits[key]
         while bucket and bucket[0] < window_start:
             bucket.popleft()

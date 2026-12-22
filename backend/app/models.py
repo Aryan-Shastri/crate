@@ -11,18 +11,18 @@ VideoQuality = Literal["1080", "720", "480", "360"]
 
 
 class TrackMeta(BaseModel):
-    id: str
-    index: int
-    title: str
-    artist: str
-    album: str | None = None
-    duration_ms: int | None = None
-    cover_url: str | None = None
+    id: str = Field(..., max_length=128)
+    index: int = Field(..., ge=0, le=10000)
+    title: str = Field(..., max_length=300)
+    artist: str = Field(..., max_length=300)
+    album: str | None = Field(default=None, max_length=300)
+    duration_ms: int | None = Field(default=None, ge=0, le=86_400_000)
+    cover_url: str | None = Field(default=None, max_length=2048)
     source: SourceType
-    source_url: str | None = None
-    search_query: str | None = None
+    source_url: str | None = Field(default=None, max_length=2048)
+    search_query: str | None = Field(default=None, max_length=400)
     needs_search_match: bool = False
-    year: str | None = None
+    year: str | None = Field(default=None, max_length=16)
 
 
 class CollectionMeta(BaseModel):

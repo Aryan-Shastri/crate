@@ -38,6 +38,28 @@ app.add_middleware(
     expose_headers=["Content-Disposition", "X-Track-Filename"],
 )
 
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault("Permissions-Policy", "geolocation=(), microphone=(), camera=()")
+    if not request.url.path.startswith("/api/"):
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; "
+            "script-src 'self'; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' https://fonts.gstatic.com; "
+            "img-src 'self' data: https://i.scdn.co https://*.spotifycdn.com https://i.ytimg.com https://*.googleusercontent.com https://*.ggpht.com; "
+            "connect-src 'self'; "
+            "frame-ancestors 'none'; "
+            "base-uri 'self'",
+        )
+    return response
+
 _rate_limiter = RateLimiter(
     settings.rate_limit_per_minute,
     trust_proxy_headers=settings.trust_proxy_headers,
@@ -220,7 +242,7 @@ async def stream_zip(payload: StreamZipRequest, request: Request) -> StreamingRe
 
 
 # Serve built Vite SPA in production (single stateless container).
-_static_root = Path(settings.static_dir)
+_static_root = Path(settings.static_dir).resolve()
 if _static_root.is_dir():
     _assets = _static_root / "assets"
     if _assets.is_dir():
@@ -230,7 +252,7 @@ if _static_root.is_dir():
     async def serve_spa(full_path: str) -> FileResponse:
         if full_path.startswith("api/"):
             raise HTTPException(status_code=404, detail="Not found")
-        candidate = _static_root / full_path
-        if full_path and candidate.is_file() and _static_root in candidate.resolve().parents:
+        candidate = (_static_root / full_path).resolve()
+        if full_path and candidate.is_file() and _static_root in candidate.parents:
             return FileResponse(str(candidate))
         return FileResponse(str(_static_root / "index.html"))

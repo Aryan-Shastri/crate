@@ -35,7 +35,7 @@ def format_stream_error(raw: str) -> str:
         return "The matched YouTube track is private or unavailable."
     if "http error 403" in lower:
         return "Source rejected the stream (HTTP 403). Ensure Node.js is installed and yt-dlp is up to date."
-    return (text or "Empty audio stream")[:240]
+    return "Could not stream audio from source. Please try again."
 
 
 def _ytdlp_cmd(url: str) -> list[str]:
@@ -55,7 +55,7 @@ def _ytdlp_cmd(url: str) -> list[str]:
         cmd.extend(["--js-runtimes", "node"])
     if settings.cookies_path:
         cmd.extend(["--cookies", str(settings.cookies_path)])
-    cmd.extend(["-o", "-", url])
+    cmd.extend(["-o", "-", "--", url])
     return cmd
 
 

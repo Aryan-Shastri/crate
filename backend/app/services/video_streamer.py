@@ -61,8 +61,8 @@ async def _stream_via_fifos(url: str, quality: VideoQuality, chunk_size: int) ->
     ff_proc: asyncio.subprocess.Process | None = None
 
     try:
-        v_cmd = [*_base_ytdlp_cmd(), "-f", _video_only_selector(quality), "-o", v_fifo, url]
-        a_cmd = [*_base_ytdlp_cmd(), "-f", "bestaudio[ext=m4a]/bestaudio", "-o", a_fifo, url]
+        v_cmd = [*_base_ytdlp_cmd(), "-f", _video_only_selector(quality), "-o", v_fifo, "--", url]
+        a_cmd = [*_base_ytdlp_cmd(), "-f", "bestaudio[ext=m4a]/bestaudio", "-o", a_fifo, "--", url]
         ff_cmd = [
             "ffmpeg",
             "-hide_banner",
@@ -127,6 +127,7 @@ async def _stream_via_ephemeral_file(url: str, quality: VideoQuality, chunk_size
             "mp4",
             "-o",
             out_template,
+            "--",
             url,
         ]
         proc = await asyncio.create_subprocess_exec(
