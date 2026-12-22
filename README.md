@@ -106,7 +106,7 @@ cd frontend && npm run build
 Works as a single stateless container on both **ARM64 Ampere A1** and **AMD Micro** instances — no persistent audio volume required.
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git crate
+git clone https://github.com/Aryan-Shastri/crate.git crate
 cd crate
 cp .env.example .env
 docker compose up -d --build
