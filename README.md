@@ -21,11 +21,11 @@
 
 <br />
 
-Crate is an open-source, self-hostable web app for inspecting, searching, and downloading tracks, playlists, and videos from **Spotify**, **YouTube Music**, and **YouTube** straight to your device — with **zero audio files, ZIP archives, or user history stored on the server**.
+Crate is a free, open-source, self-hosted **Spotify downloader**, **Spotify playlist downloader**, **YouTube Music downloader**, and **YouTube 1080p MP4/MP3 downloader**. Inspect links or search songs directly, then stream tracks and playlists straight to your device — with **zero audio files, ZIP archives, or user history stored on the server**.
 
 ## Preview
 
-![Crate release preview and format deck](docs/screenshots/crate-release.png)
+![Crate — self-hosted Spotify playlist downloader and YouTube MP3/MP4 web interface](docs/screenshots/crate-release.png)
 
 <details>
 <summary><strong>View landing screen</strong></summary>
@@ -181,6 +181,26 @@ docker compose build --no-cache && docker compose up -d
 └── docker-compose.yml           # Stateless container with healthcheck & 512m limit
 ```
 
+</details>
+
+## FAQ
+
+<details>
+<summary><strong>How do I download a Spotify playlist with album cover art?</strong></summary>
+<br />
+Paste any public <code>open.spotify.com/playlist/...</code> or <code>/track/...</code> link into Crate, pick <strong>MP3 (320 kbps)</strong>, and choose <strong>Direct to folder</strong> or <strong>Stream ZIP</strong>. Crate embeds ID3v2.3 tags and front cover art (<code>APIC</code>) directly in memory without saving files to the server.
+</details>
+
+<details>
+<summary><strong>Can I download YouTube videos in 1080p MP4 without filling up my VPS disk?</strong></summary>
+<br />
+Yes. Select <strong>MP4 → 1080p</strong> for any YouTube link or search result. On Linux/Docker, Crate muxes video and audio through two OS named pipes (FIFOs) directly into the HTTP stream so nothing is stored on disk.
+</details>
+
+<details>
+<summary><strong>Does Crate require a Spotify API key?</strong></summary>
+<br />
+No. Public Spotify tracks, albums, and playlists work with zero configuration. Optional <code>SPOTIFY_CLIENT_ID</code> and <code>SPOTIFY_CLIENT_SECRET</code> env vars are supported if you self-host for large playlists.
 </details>
 
 ## Contributing & Security
