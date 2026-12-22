@@ -1,12 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Crate — Zero-storage Spotify, YouTube Music &amp; YouTube downloader">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Crate — Zero server storage Spotify, YouTube Music &amp; YouTube downloader">
   <defs>
     <pattern id="dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#ededed" fill-opacity="0.06"/>
     </pattern>
     <radialGradient id="vignette" cx="82%" cy="20%" r="55%">
-      <stop offset="0%" stop-color="#4cc38a" stop-opacity="0.09"/>
+      <stop offset="0%" stop-color="#4cc38a" stop-opacity="0.1"/>
       <stop offset="100%" stop-color="#141415" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="iconBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#222226"/>
+      <stop offset="100%" stop-color="#0d0d0e"/>
+    </linearGradient>
+    <linearGradient id="iconRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="sleeveG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f5f3"/>
+      <stop offset="100%" stop-color="#d8d8d2"/>
+    </linearGradient>
+    <radialGradient id="vinylG" cx="46%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#2b2b30"/>
+      <stop offset="60%" stop-color="#121214"/>
+      <stop offset="100%" stop-color="#070708"/>
+    </radialGradient>
+    <radialGradient id="labelG" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#69d9a4"/>
+      <stop offset="65%" stop-color="#4cc38a"/>
+      <stop offset="100%" stop-color="#2e8e61"/>
+    </radialGradient>
+    <filter id="sShadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="12" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.7"/>
+    </filter>
+    <clipPath id="vClip">
+      <circle cx="312" cy="256" r="126"/>
+    </clipPath>
   </defs>
 
   <!-- Base anodized graphite card -->
@@ -15,24 +43,35 @@
   <rect width="1200" height="300" rx="18" fill="url(#vignette)"/>
   <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="17.25" fill="none" stroke="#ededed" stroke-opacity="0.1"/>
 
-  <!-- Left: Crate geometric vinyl-sleeve mark + wordmark -->
-  <g transform="translate(68, 72)">
-    <g transform="scale(0.42)">
-      <rect x="4" y="4" width="120" height="120" rx="28" fill="#19191b"/>
-      <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="27.25" fill="none" stroke="#ededed" stroke-opacity="0.18" stroke-width="2"/>
-      <g transform="translate(80, 64)">
-        <circle cx="0" cy="0" r="30" fill="#232325" stroke="#ededed" stroke-opacity="0.3" stroke-width="2.5"/>
-        <circle cx="0" cy="0" r="22" fill="none" stroke="#ededed" stroke-opacity="0.14" stroke-width="2"/>
-        <circle cx="0" cy="0" r="8.5" fill="#4cc38a"/>
-        <circle cx="0" cy="0" r="2.75" fill="#19191b"/>
+  <!-- Left: Upgraded HD Crate vinyl-in-sleeve mark + wordmark -->
+  <g transform="translate(68, 64)">
+    <g transform="scale(0.125)">
+      <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#iconBody)"/>
+      <rect x="18" y="18" width="476" height="476" rx="110" fill="none" stroke="url(#iconRim)" stroke-width="8"/>
+      <circle cx="312" cy="256" r="126" fill="url(#vinylG)"/>
+      <g clip-path="url(#vClip)">
+        <polygon points="312,256 170,120 270,95" fill="#ffffff" fill-opacity="0.09"/>
+        <polygon points="312,256 460,390 355,415" fill="#ffffff" fill-opacity="0.08"/>
+        <circle cx="312" cy="256" r="112" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>
+        <circle cx="312" cy="256" r="94"  fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>
+        <circle cx="312" cy="256" r="76"  fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="3"/>
+        <circle cx="312" cy="256" r="58"  fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="3"/>
+        <circle cx="312" cy="256" r="44"  fill="#0d0d0f"/>
+        <circle cx="312" cy="256" r="41"  fill="url(#labelG)"/>
+        <circle cx="312" cy="256" r="11"  fill="#0c0c0e"/>
       </g>
-      <rect x="24" y="30" width="52" height="68" rx="8" fill="#ededed"/>
-      <rect x="34" y="44" width="22" height="3.5" rx="1.75" fill="#19191b" fill-opacity="0.88"/>
-      <rect x="34" y="52" width="12" height="3.5" rx="1.75" fill="#19191b" fill-opacity="0.32"/>
-      <path d="M76 54 A10 10 0 0 0 76 74 Z" fill="#19191b"/>
+      <circle cx="312" cy="256" r="126" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="4"/>
+      <g filter="url(#sShadow)">
+        <path d="M98,118 h178 a22,22 0 0 1 22,22 v78 a38,38 0 0 0 0,76 v78 a22,22 0 0 1 -22,22 h-178 a22,22 0 0 1 -22,-22 v-232 a22,22 0 0 1 22,-22 z"
+              fill="url(#sleeveG)"/>
+      </g>
+      <rect x="118" y="162" width="112" height="12" rx="6" fill="#18181b" fill-opacity="0.9"/>
+      <rect x="118" y="188" width="68"  height="10" rx="5" fill="#18181b" fill-opacity="0.28"/>
+      <circle cx="123" cy="348" r="7" fill="#4cc38a"/>
+      <rect x="142" y="343" width="44" height="10" rx="5" fill="#18181b" fill-opacity="0.22"/>
     </g>
 
-    <text x="68" y="40" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="38" font-weight="600" letter-spacing="-1.2" fill="#ededed">Crate</text>
+    <text x="82" y="47" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="42" font-weight="600" letter-spacing="-1.3" fill="#ededed">Crate</text>
   </g>
 
   <!-- Headline -->
