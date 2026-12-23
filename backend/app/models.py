@@ -73,5 +73,6 @@ class HealthResponse(BaseModel):
     ytdlp: bool
     cookies_configured: bool
     spotify_server_keys: bool
+    active_streams: int = 0
     max_concurrent_streams: int
     max_playlist_tracks: int

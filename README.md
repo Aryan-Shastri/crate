@@ -207,7 +207,7 @@ No. Public Spotify tracks, albums, and playlists work with zero configuration. O
 
 ## Contributing & Security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and the [Threat Model](docs/threat-model.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), the [Threat Model](docs/threat-model.md), and the [1M Requests Scaling Architecture](docs/scaling-1m-requests.md).
 
 ## Legal Notice
 

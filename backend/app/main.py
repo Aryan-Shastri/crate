@@ -65,7 +65,29 @@ _rate_limiter = RateLimiter(
     trust_proxy_headers=settings.trust_proxy_headers,
 )
 _stream_semaphore = asyncio.Semaphore(settings.max_concurrent_streams)
+_active_streams = 0
+_STREAM_ACQUIRE_TIMEOUT_S = 8.0
 _providers = [SpotifyProvider(), YouTubeMusicProvider()]
+
+
+async def _acquire_stream_slot() -> None:
+    """Acquire a bounded stream slot quickly; return HTTP 503 with Retry-After instead of hanging."""
+    global _active_streams
+    try:
+        await asyncio.wait_for(_stream_semaphore.acquire(), timeout=_STREAM_ACQUIRE_TIMEOUT_S)
+    except asyncio.TimeoutError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Server is busy with other downloads. Please retry in a few seconds.",
+            headers={"Retry-After": "5"},
+        ) from exc
+    _active_streams += 1
+
+
+def _release_stream_slot() -> None:
+    global _active_streams
+    _active_streams = max(0, _active_streams - 1)
+    _stream_semaphore.release()
 
 
 def _content_disposition(filename: str) -> str:
@@ -80,6 +102,7 @@ async def health() -> HealthResponse:
         ytdlp=settings.ytdlp_available,
         cookies_configured=settings.cookies_path is not None,
         spotify_server_keys=bool(settings.spotify_client_id and settings.spotify_client_secret),
+        active_streams=_active_streams,
         max_concurrent_streams=settings.max_concurrent_streams,
         max_playlist_tracks=settings.max_playlist_tracks,
     )
@@ -120,20 +143,20 @@ async def stream_track(payload: StreamTrackRequest, request: Request) -> Streami
     filename = build_track_filename(payload.track.artist, payload.track.title, payload.format)
     media_type = FORMAT_MEDIA_TYPES[payload.format]
 
-    # Acquire semaphore and pull the first chunk BEFORE returning 200 OK,
-    # so upstream errors return a real 502 JSON body instead of a mid-stream abort.
-    await _stream_semaphore.acquire()
+    # Acquire semaphore with bounded timeout and pull first chunk BEFORE returning 200 OK,
+    # so busy/upstream errors return proper 503/502 JSON instead of a mid-stream abort.
+    await _acquire_stream_slot()
     stream = stream_track_bytes(payload.track, payload.format, payload.bitrate)
     try:
         first_chunk = await anext(stream)
     except StopAsyncIteration:
-        _stream_semaphore.release()
+        _release_stream_slot()
         raise HTTPException(status_code=502, detail="Audio stream returned empty data.")
     except HTTPException:
-        _stream_semaphore.release()
+        _release_stream_slot()
         raise
     except Exception as exc:
-        _stream_semaphore.release()
+        _release_stream_slot()
         detail = str(exc).strip() or "Failed to stream audio from source."
         raise HTTPException(status_code=502, detail=detail) from exc
 
@@ -146,7 +169,7 @@ async def stream_track(payload: StreamTrackRequest, request: Request) -> Streami
                 yield chunk
         finally:
             await stream.aclose()
-            _stream_semaphore.release()
+            _release_stream_slot()
 
     return StreamingResponse(
         body(),
@@ -172,18 +195,18 @@ async def stream_video(payload: StreamVideoRequest, request: Request) -> Streami
     validate_media_url(payload.track.source_url)
     filename = build_track_filename(payload.track.artist, payload.track.title, "mp4")
 
-    await _stream_semaphore.acquire()
+    await _acquire_stream_slot()
     stream = stream_video_bytes(payload.track, payload.quality)
     try:
         first_chunk = await anext(stream)
     except StopAsyncIteration:
-        _stream_semaphore.release()
+        _release_stream_slot()
         raise HTTPException(status_code=502, detail="Video stream returned empty data.")
     except HTTPException:
-        _stream_semaphore.release()
+        _release_stream_slot()
         raise
     except Exception as exc:
-        _stream_semaphore.release()
+        _release_stream_slot()
         raise HTTPException(
             status_code=502,
             detail=str(exc).strip() or "Failed to stream video from YouTube.",
@@ -198,7 +221,7 @@ async def stream_video(payload: StreamVideoRequest, request: Request) -> Streami
                 yield chunk
         finally:
             await stream.aclose()
-            _stream_semaphore.release()
+            _release_stream_slot()
 
     return StreamingResponse(
         body(),
@@ -223,12 +246,33 @@ async def stream_zip(payload: StreamZipRequest, request: Request) -> StreamingRe
 
     zip_name = f"{sanitize_filename(payload.title, max_length=100, fallback='crate-playlist')}.zip"
 
+    await _acquire_stream_slot()
+    stream = stream_playlist_zip(payload.tracks, payload.format, payload.bitrate)
+    try:
+        first_chunk = await anext(stream)
+    except StopAsyncIteration:
+        _release_stream_slot()
+        raise HTTPException(status_code=502, detail="Playlist archive returned empty data.")
+    except HTTPException:
+        _release_stream_slot()
+        raise
+    except Exception as exc:
+        _release_stream_slot()
+        raise HTTPException(
+            status_code=502,
+            detail=str(exc).strip() or "Failed to stream playlist archive.",
+        ) from exc
+
     async def body() -> AsyncIterator[bytes]:
-        async with _stream_semaphore:
-            async for chunk in stream_playlist_zip(payload.tracks, payload.format, payload.bitrate):
+        try:
+            yield first_chunk
+            async for chunk in stream:
                 if await request.is_disconnected():
                     break
                 yield chunk
+        finally:
+            await stream.aclose()
+            _release_stream_slot()
 
     return StreamingResponse(
         body(),

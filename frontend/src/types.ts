@@ -43,6 +43,7 @@ export interface HealthResponse {
   ytdlp: boolean;
   cookies_configured: boolean;
   spotify_server_keys: boolean;
+  active_streams?: number;
   max_concurrent_streams: number;
   max_playlist_tracks: number;
 }

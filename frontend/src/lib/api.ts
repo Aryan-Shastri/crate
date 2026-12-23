@@ -10,6 +10,39 @@ import type { DirectoryHandleLike } from "./fs";
 import { pickSaveZipFile, supportsSaveFilePicker, triggerBlobDownload } from "./fs";
 import { sanitizeClientFilename } from "./format";
 
+async function fetchWithBackoff(
+  input: string,
+  init: RequestInit,
+  maxRetries = 2
+): Promise<Response> {
+  let attempt = 0;
+  while (true) {
+    const resp = await fetch(input, init);
+    if ((resp.status === 503 || resp.status === 429) && attempt < maxRetries) {
+      const retryAfter = Number(resp.headers.get("Retry-After") || 0);
+      const jitterMs = Math.floor(Math.random() * 400);
+      const waitMs = retryAfter > 0 ? retryAfter * 1000 + jitterMs : 1200 * (attempt + 1) + jitterMs;
+      await new Promise<void>((resolve) => {
+        const timer = setTimeout(resolve, Math.min(waitMs, 8000));
+        init.signal?.addEventListener(
+          "abort",
+          () => {
+            clearTimeout(timer);
+            resolve();
+          },
+          { once: true }
+        );
+      });
+      if (init.signal?.aborted) {
+        throw new DOMException("Aborted", "AbortError");
+      }
+      attempt += 1;
+      continue;
+    }
+    return resp;
+  }
+}
+
 export async function fetchHealth(): Promise<HealthResponse> {
   const resp = await fetch("/api/health");
   if (!resp.ok) throw new Error("Server health check failed");
@@ -52,7 +85,7 @@ export async function streamTrackToUser(opts: {
   onProgress: (bytesLoaded: number) => void;
 }): Promise<number> {
   const { track, format, bitrate, signal, dirHandle, indexPrefix, onProgress } = opts;
-  const resp = await fetch("/api/stream/track", {
+  const resp = await fetchWithBackoff("/api/stream/track", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ track, format, bitrate }),
@@ -123,7 +156,7 @@ export async function streamVideoToUser(opts: {
   onProgress: (bytesLoaded: number) => void;
 }): Promise<number> {
   const { track, quality, signal, dirHandle, indexPrefix, onProgress } = opts;
-  const resp = await fetch("/api/stream/video", {
+  const resp = await fetchWithBackoff("/api/stream/video", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ track, quality }),
@@ -201,7 +234,7 @@ export async function streamPlaylistZipToUser(opts: {
     throw new DOMException("Save dialog cancelled", "AbortError");
   }
 
-  const resp = await fetch("/api/stream/zip", {
+  const resp = await fetchWithBackoff("/api/stream/zip", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ title, tracks, format, bitrate }),
