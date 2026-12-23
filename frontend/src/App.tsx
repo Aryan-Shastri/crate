@@ -183,66 +183,74 @@ export default function App() {
       setQueue((prev) => [...newItems, ...prev]);
 
       let savedCount = 0;
-      for (let i = 0; i < newItems.length; i++) {
-        const item = newItems[i];
-        if (controller.signal.aborted) {
+      let nextIdx = 0;
+      const workerCount = tracks.length > 1 ? Math.min(2, tracks.length) : 1;
+
+      const worker = async () => {
+        while (nextIdx < newItems.length) {
+          const i = nextIdx++;
+          const item = newItems[i];
+          if (controller.signal.aborted) {
+            setQueue((prev) =>
+              prev.map((q) => (q.id === item.id ? { ...q, status: "cancelled" } : q))
+            );
+            continue;
+          }
           setQueue((prev) =>
-            prev.map((q) => (q.id === item.id ? { ...q, status: "cancelled" } : q))
+            prev.map((q) => (q.id === item.id ? { ...q, status: "streaming", error: undefined } : q))
           );
-          continue;
+          try {
+            const totalBytes =
+              item.format === "mp4"
+                ? await streamVideoToUser({
+                    track: item.track,
+                    quality: item.videoQuality || "720",
+                    signal: controller.signal,
+                    dirHandle,
+                    indexPrefix: tracks.length > 1 ? i + 1 : undefined,
+                    onProgress: (bytes) => {
+                      setQueue((prev) =>
+                        prev.map((q) => (q.id === item.id ? { ...q, bytesLoaded: bytes } : q))
+                      );
+                    },
+                  })
+                : await streamTrackToUser({
+                    track: item.track,
+                    format: item.format,
+                    bitrate: item.bitrate,
+                    signal: controller.signal,
+                    dirHandle,
+                    indexPrefix: tracks.length > 1 ? i + 1 : undefined,
+                    onProgress: (bytes) => {
+                      setQueue((prev) =>
+                        prev.map((q) => (q.id === item.id ? { ...q, bytesLoaded: bytes } : q))
+                      );
+                    },
+                  });
+            savedCount += 1;
+            setQueue((prev) =>
+              prev.map((q) =>
+                q.id === item.id ? { ...q, status: "done", bytesLoaded: totalBytes } : q
+              )
+            );
+          } catch (err) {
+            const aborted = err instanceof DOMException && err.name === "AbortError";
+            setQueue((prev) =>
+              prev.map((q) =>
+                q.id === item.id
+                  ? {
+                      ...q,
+                      status: aborted ? "cancelled" : "failed",
+                      error: aborted ? undefined : err instanceof Error ? err.message : "Failed",
+                    }
+                  : q
+              )
+            );
+          }
         }
-        setQueue((prev) =>
-          prev.map((q) => (q.id === item.id ? { ...q, status: "streaming", error: undefined } : q))
-        );
-        try {
-          const totalBytes =
-            item.format === "mp4"
-              ? await streamVideoToUser({
-                  track: item.track,
-                  quality: item.videoQuality || "720",
-                  signal: controller.signal,
-                  dirHandle,
-                  indexPrefix: tracks.length > 1 ? i + 1 : undefined,
-                  onProgress: (bytes) => {
-                    setQueue((prev) =>
-                      prev.map((q) => (q.id === item.id ? { ...q, bytesLoaded: bytes } : q))
-                    );
-                  },
-                })
-              : await streamTrackToUser({
-                  track: item.track,
-                  format: item.format,
-                  bitrate: item.bitrate,
-                  signal: controller.signal,
-                  dirHandle,
-                  indexPrefix: tracks.length > 1 ? i + 1 : undefined,
-                  onProgress: (bytes) => {
-                    setQueue((prev) =>
-                      prev.map((q) => (q.id === item.id ? { ...q, bytesLoaded: bytes } : q))
-                    );
-                  },
-                });
-          savedCount += 1;
-          setQueue((prev) =>
-            prev.map((q) =>
-              q.id === item.id ? { ...q, status: "done", bytesLoaded: totalBytes } : q
-            )
-          );
-        } catch (err) {
-          const aborted = err instanceof DOMException && err.name === "AbortError";
-          setQueue((prev) =>
-            prev.map((q) =>
-              q.id === item.id
-                ? {
-                    ...q,
-                    status: aborted ? "cancelled" : "failed",
-                    error: aborted ? undefined : err instanceof Error ? err.message : "Failed",
-                  }
-                : q
-            )
-          );
-        }
-      }
+      };
+
+      await Promise.all(Array.from({ length: workerCount }, () => worker()));
 
       if (savedCount > 0 && colContext) {
         recordHistory(colContext, savedCount, dirHandle ? "folder" : "browser");
