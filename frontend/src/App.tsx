@@ -345,6 +345,78 @@ export default function App() {
                   />
                 </div>
               )}
+
+              {/* Below-the-fold semantic guide & FAQ (clean, unobtrusive SEO content) */}
+              {!collection && (
+                <section
+                  aria-label="How Crate works and FAQ"
+                  className="mx-auto mt-16 max-w-[820px] border-t border-[var(--border-hairline)] pt-12"
+                >
+                  <div className="grid gap-8 sm:grid-cols-3">
+                    <div>
+                      <p className="font-mono-tabular text-[12px] text-[#4cc38a]">01</p>
+                      <h2 className="mt-2 text-[15px] font-medium text-[#ededed]">
+                        Paste link or search
+                      </h2>
+                      <p className="mt-1.5 text-[13px] leading-[1.55] text-[#a1a1a6]">
+                        Supports public Spotify playlists, albums, tracks, YouTube Music URLs,
+                        and direct song search.
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-mono-tabular text-[12px] text-[#4cc38a]">02</p>
+                      <h2 className="mt-2 text-[15px] font-medium text-[#ededed]">
+                        Pick format &amp; quality
+                      </h2>
+                      <p className="mt-1.5 text-[13px] leading-[1.55] text-[#a1a1a6]">
+                        Export MP3 up to 320 kbps with embedded cover art, M4A, Opus, FLAC, or
+                        YouTube MP4 up to 1080p.
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-mono-tabular text-[12px] text-[#4cc38a]">03</p>
+                      <h2 className="mt-2 text-[15px] font-medium text-[#ededed]">
+                        Stream straight to disk
+                      </h2>
+                      <p className="mt-1.5 text-[13px] leading-[1.55] text-[#a1a1a6]">
+                        Save playlists as a streaming ZIP or directly to a local folder with zero
+                        server storage.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-12 divide-y divide-[var(--border-hairline)] rounded-[14px] border border-[var(--border-hairline)] bg-[#19191b]">
+                    <details className="group px-5 py-4">
+                      <summary className="cursor-pointer list-none text-[14px] font-medium text-[#ededed]">
+                        How do I download a Spotify playlist with album cover art?
+                      </summary>
+                      <p className="mt-2 text-[13px] leading-[1.55] text-[#a1a1a6]">
+                        Paste any public Spotify playlist or track URL, select MP3 320 kbps, and
+                        choose Direct to folder or Stream ZIP. ID3v2.3 tags and front cover art
+                        are embedded automatically in memory.
+                      </p>
+                    </details>
+                    <details className="group px-5 py-4">
+                      <summary className="cursor-pointer list-none text-[14px] font-medium text-[#ededed]">
+                        Can I download YouTube videos in 1080p MP4?
+                      </summary>
+                      <p className="mt-2 text-[13px] leading-[1.55] text-[#a1a1a6]">
+                        Yes. Paste any YouTube link or search by name, select MP4, and choose
+                        1080p, 720p, 480p, or 360p.
+                      </p>
+                    </details>
+                    <details className="group px-5 py-4">
+                      <summary className="cursor-pointer list-none text-[14px] font-medium text-[#ededed]">
+                        Are my songs or history stored on the server?
+                      </summary>
+                      <p className="mt-2 text-[13px] leading-[1.55] text-[#a1a1a6]">
+                        No. Crate streams audio and video directly to your device with zero server
+                        storage. Download history stays strictly inside your browser.
+                      </p>
+                    </details>
+                  </div>
+                </section>
+              )}
             </div>
           )}
 

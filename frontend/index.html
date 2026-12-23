@@ -4,38 +4,89 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="canonical" href="https://crate.aryanshastri.in/" />
+    <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#141415" />
-    <title>Crate — Free Open-Source Spotify, YouTube Music &amp; YouTube Downloader</title>
+    <title>Crate — Free Spotify Playlist, YouTube Music &amp; 1080p MP4 Downloader</title>
     <meta
       name="description"
-      content="Crate is a free, open-source, self-hosted Spotify playlist downloader, YouTube Music downloader, and YouTube 1080p MP4/MP3 downloader. Zero server storage — streams audio with ID3v2.3 cover art and video directly to your device."
+      content="Free, open-source Spotify playlist downloader, YouTube Music downloader, and YouTube 1080p MP4/MP3 downloader. Stream songs with ID3v2.3 cover art and ZIP64 playlists straight to your device with zero server storage."
     />
     <meta
       name="keywords"
-      content="spotify downloader, spotify playlist downloader, youtube music downloader, youtube to mp3, youtube 1080p mp4 downloader, open source music downloader, self-hosted yt-dlp web ui, docker"
+      content="spotify playlist downloader, spotify downloader, song downloader, youtube music downloader, youtube video downloader, youtube to mp3 320kbps, youtube 1080p mp4 downloader, free music downloader, open source yt-dlp web"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Crate — Spotify, YouTube Music &amp; YouTube Downloader" />
+    <meta property="og:site_name" content="Crate" />
+    <meta property="og:url" content="https://crate.aryanshastri.in/" />
+    <meta property="og:title" content="Crate — Spotify Playlist, Song &amp; YouTube 1080p Video Downloader" />
     <meta
       property="og:description"
-      content="Stream songs, Spotify playlists (with embedded cover art), and 1080p MP4 videos directly to your device. Zero server storage."
+      content="Download Spotify playlists (with embedded album art), YouTube Music tracks, and 1080p MP4 videos straight to your device. Zero server storage. No account."
     />
+    <meta property="og:image" content="https://crate.aryanshastri.in/og-image.png" />
+    <meta property="og:image:alt" content="Crate dark-graphite media downloader interface" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Crate — Spotify, YouTube Music &amp; YouTube Downloader" />
+    <meta name="twitter:title" content="Crate — Spotify Playlist, Song &amp; YouTube 1080p Video Downloader" />
     <meta
       name="twitter:description"
-      content="Open-source, self-hosted media downloader. Zero server storage, MP3 320k with cover art, 1080p MP4, and ZIP64 playlist streaming."
+      content="Open-source media downloader. Zero server storage, MP3 320k with cover art, 1080p MP4, and ZIP64 playlist streaming."
     />
+    <meta name="twitter:image" content="https://crate.aryanshastri.in/og-image.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Crate",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web, Linux, Windows, macOS, Docker",
-        "description": "Open-source, zero-storage Spotify playlist, YouTube Music, and YouTube 1080p MP4/MP3 downloader.",
-        "license": "https://opensource.org/licenses/MIT",
-        "url": "https://github.com/Aryan-Shastri/crate"
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Crate",
+            "url": "https://crate.aryanshastri.in/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Crate",
+            "url": "https://crate.aryanshastri.in/",
+            "applicationCategory": "MultimediaApplication",
+            "operatingSystem": "Web, Linux, Windows, macOS, Docker",
+            "description": "Free, open-source Spotify playlist, YouTube Music, and YouTube 1080p MP4/MP3 downloader with zero server storage.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "license": "https://opensource.org/licenses/MIT",
+            "codeRepository": "https://github.com/Aryan-Shastri/crate"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I download a Spotify playlist with album cover art?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Paste any public Spotify track, album, or playlist link into Crate, pick MP3 320 kbps, and choose Direct to folder or Stream ZIP. Crate embeds ID3v2.3 tags and front cover art directly in memory."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I download YouTube videos in 1080p MP4?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Paste a YouTube link or search by song name, select MP4, and choose 1080p, 720p, 480p, or 360p."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are downloaded files stored on the server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Audio and playlists stream directly to your device with zero server storage. History stays strictly in your browser localStorage."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />

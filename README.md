@@ -12,6 +12,7 @@
 </p>
 
 <p align="center">
+  <a href="https://crate.aryanshastri.in"><strong>Live App</strong></a> &middot;
   <a href="#preview">Preview</a> &middot;
   <a href="#highlights">Highlights</a> &middot;
   <a href="#architecture">Architecture</a> &middot;
