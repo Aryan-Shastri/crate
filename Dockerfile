@@ -6,7 +6,10 @@ RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
 RUN npm run build
 
-# Stage 2: Lean stateless Python runtime with FFmpeg
+# Stage 2: Modern Node 22 binary (glibc-compatible) for yt-dlp JS challenge solving
+FROM node:22-slim AS node-runtime
+
+# Stage 3: Lean stateless Python runtime with FFmpeg + Node 22
 FROM python:3.12-slim AS runtime
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -14,8 +17,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     STATIC_DIR=/app/static
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg nodejs ca-certificates curl \
+    && apt-get install -y --no-install-recommends ffmpeg ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
+
+COPY --from=node-runtime /usr/local/bin/node /usr/local/bin/node
 
 RUN useradd --create-home --shell /bin/bash crate
 WORKDIR /app

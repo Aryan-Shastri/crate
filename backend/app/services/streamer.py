@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import logging
 import shutil
 import sys
 from collections.abc import AsyncIterator
@@ -12,6 +13,8 @@ from app.config import settings
 from app.models import AudioFormat, BitrateOption, TrackMeta
 from app.services.id3 import build_id3v23_header, fetch_cover_art
 from app.services.matcher import resolve_audio_url
+
+logger = logging.getLogger(__name__)
 
 FORMAT_MEDIA_TYPES: dict[AudioFormat, str] = {
     "mp3": "audio/mpeg",
@@ -204,7 +207,10 @@ async def stream_track_bytes(
         if not yielded_any:
             err_yt = (await ytdlp_proc.stderr.read()).decode("utf-8", "ignore") if ytdlp_proc.stderr else ""
             err_ff = (await ffmpeg_proc.stderr.read()).decode("utf-8", "ignore") if ffmpeg_proc.stderr else ""
-            raise RuntimeError(format_stream_error(err_yt or err_ff))
+            raw_err = (err_yt or err_ff).strip()
+            if raw_err:
+                logger.warning("Stream failed for %s - %s: %s", track.artist, track.title, raw_err[:400])
+            raise RuntimeError(format_stream_error(raw_err))
     finally:
         if cover_task and not cover_task.done():
             cover_task.cancel()
