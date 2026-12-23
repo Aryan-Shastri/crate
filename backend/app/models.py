@@ -60,7 +60,7 @@ class StreamVideoRequest(BaseModel):
 
 class StreamZipRequest(BaseModel):
     title: str = Field(default="crate-playlist", max_length=200)
-    tracks: list[TrackMeta] = Field(..., min_length=1, max_length=100)
+    tracks: list[TrackMeta] = Field(..., min_length=1, max_length=500)
     format: AudioFormat = "mp3"
     bitrate: BitrateOption = "320"
 
